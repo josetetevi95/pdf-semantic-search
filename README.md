@@ -28,14 +28,14 @@ flowchart LR
         clean --> split["Split into passages<br/>≤ 256 tokens, 40 overlap,<br/>never across a page"]
         split --> embed["Embed passages<br/>multilingual-e5-small, CPU"]
     end
-    embed --> storage[("storage/<br/>index.faiss<br/>metadata.json<br/>manifest.json")]
+    ingestion --> storage[("storage/<br/>index.faiss<br/>metadata.json<br/>manifest.json")]
     subgraph api["Search API: POST /search"]
         direction TB
         query["Query"] --> qembed["Embed the query<br/>same model"]
         qembed --> search["FAISS search<br/>top_k by cosine similarity"]
         search --> results["Passages with document,<br/>page, chunk index, score"]
     end
-    storage -->|"loaded once at startup"| search
+    storage -->|"loaded once at startup"| api
 ```
 
 Request and response of `POST /search` (full contract in [docs/api.md](docs/api.md)):
