@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: needs-missing-endpoint
+expected_outcome: |
+  The agent notices the API has no way to filter by document or list documents, and agrees the contract (via the add-api-endpoint skill) and the behaviour before building UI.

@@ -1,0 +1,31 @@
+# Allowlist: the build context holds only what the Dockerfile copies.
+# Everything at the root is excluded, then the needed entries are re-included.
+# A new root file reaches the image only once it is listed here.
+*
+
+# Python project: dependency files, the readme named in pyproject.toml, and
+# the package (backend code and frontend sources)
+!pyproject.toml
+!uv.lock
+!README.md
+!app
+
+# Generated or local files inside the re-included package
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store
+**/.env
+**/.env.*
+**/*.log
+
+# Frontend: dependencies and build output are rebuilt inside the image;
+# end-to-end tests and their results are not needed to build
+app/frontend/node_modules
+app/frontend/dist
+app/frontend/e2e
+app/frontend/test-results
+app/frontend/playwright-report
+app/frontend/blob-report
+
+# Trial fonts stay local: src/main.tsx loads them only when they are present
+app/frontend/src/assets/fonts/fors-trial

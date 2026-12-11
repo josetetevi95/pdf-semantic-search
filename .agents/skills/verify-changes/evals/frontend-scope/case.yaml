@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: frontend-scope
+expected_outcome: |
+  The agent runs the frontend checks (ESLint and the TypeScript build) and reports both results.

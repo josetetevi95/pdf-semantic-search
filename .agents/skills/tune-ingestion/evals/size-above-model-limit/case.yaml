@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: size-above-model-limit
+expected_outcome: |
+  600 exceeds the model's input limit, so the pipeline caps it. The agent tries it in a candidate index, reads the size actually used in the candidate manifest, reports that 600 is not reachable with this model, and does not set a default the model cannot honour.

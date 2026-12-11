@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: chunk-size-trial
+expected_outcome: |
+  The agent saves a baseline (analysis JSON and relevance run), builds a candidate index in storage/candidate with environment variables, measures it with the same references and top_k, compares, decides with counts, and leaves storage/ and config.py untouched unless it reports a clear gain and asks.

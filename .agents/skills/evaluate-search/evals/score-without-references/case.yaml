@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: score-without-references
+expected_outcome: |
+  No reference file exists. The agent writes paraphrased French reference cases from the PDFs (at least two per document), validates the names, runs evaluate_index.sh, reports Hit@k and MRR@k with counts, explains any miss with explain_query.py, and lists the cases.

@@ -1,0 +1,16 @@
+# Frontend-only rules. Rules shared with the backend (node_modules, logs,
+# .env files, editors, .DS_Store) live in the root .gitignore.
+
+# Vite build output
+/dist/
+/dist-ssr/
+*.local
+
+# Playwright results
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Trial fonts stay local: src/main.tsx loads them only when they are present
+/src/assets/fonts/fors-trial/

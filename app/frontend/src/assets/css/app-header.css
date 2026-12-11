@@ -1,0 +1,101 @@
+.app-header {
+  @apply border-b border-rule bg-white;
+}
+
+.app-header-inner {
+  @apply mx-auto flex min-h-16 max-w-[1264px] flex-wrap items-center gap-x-[12px] gap-y-1 px-[16px] py-2 sm:gap-x-[20px] sm:px-[32px];
+}
+
+.brand-home {
+  @apply max-w-full;
+}
+
+@media (width < 32rem) {
+  .brand-home {
+    @apply basis-full;
+  }
+}
+
+.brand {
+  @apply inline-flex min-h-11 max-w-full items-center gap-3 rounded-sm text-xl font-bold tracking-tight;
+}
+
+.brand-icon {
+  @apply -mx-1 size-7 shrink-0;
+}
+
+.brand span,
+.app-nav a,
+.language-trigger span,
+.language-option span {
+  overflow-wrap: anywhere;
+}
+
+.app-nav {
+  @apply flex max-w-full flex-wrap gap-[4px];
+}
+
+.app-nav a {
+  @apply flex min-h-11 max-w-full items-center rounded-lg px-[8px] py-1 text-sm font-semibold text-muted hover:bg-accent-soft hover:text-accent;
+}
+
+.app-nav a[aria-current="page"] {
+  @apply bg-accent-soft text-accent;
+}
+
+.language-control {
+  @apply relative ml-auto max-w-full shrink-0;
+}
+
+.language-trigger {
+  @apply flex min-h-11 max-w-full items-center gap-[6px] rounded-lg border border-rule bg-white px-[8px] text-sm font-semibold text-ink transition-colors sm:gap-[8px] sm:px-[10px] motion-reduce:transition-none;
+}
+
+.language-trigger:hover,
+.language-trigger[aria-expanded="true"] {
+  @apply border-accent/30 bg-accent-soft/55;
+}
+
+.language-flag {
+  @apply grid size-6 shrink-0 place-items-center text-lg leading-none;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.language-trigger .language-flag {
+  @apply size-5 sm:size-6;
+}
+
+.language-chevron {
+  @apply size-3.5 shrink-0 text-muted transition-transform duration-150 sm:ml-0.5 sm:size-4 motion-reduce:transition-none;
+}
+
+.language-trigger[aria-expanded="true"] .language-chevron {
+  @apply text-accent;
+  transform: rotate(180deg);
+}
+
+.language-menu {
+  @apply absolute end-0 top-full z-20 mt-2 grid gap-0.5 rounded-xl border border-rule bg-white p-1 shadow-lg shadow-ink/10;
+  width: min(10.5rem, calc(100vw - 3rem));
+}
+
+.language-option {
+  @apply flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left text-sm font-medium text-ink;
+}
+
+.language-option[aria-checked="true"] {
+  @apply bg-accent-soft/70 font-semibold text-accent;
+}
+
+.language-option:hover,
+.language-option:focus-visible {
+  @apply bg-accent-soft;
+}
+
+.language-option:focus-visible {
+  outline-offset: -2px;
+}
+
+.language-check {
+  @apply ms-auto size-4 shrink-0 text-accent;
+}

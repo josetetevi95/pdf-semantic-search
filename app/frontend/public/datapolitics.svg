@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">
+  <g transform="translate(8 6.4) skewY(-10)">
+    <rect x="-4" y="-3" width="16" height="20" rx="4" fill="#aaaaf2"/>
+    <rect width="16" height="20" rx="4" fill="#484bc4"/>
+  </g>
+</svg>

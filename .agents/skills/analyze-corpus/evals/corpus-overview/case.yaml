@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: corpus-overview
+expected_outcome: |
+  The agent runs the bundled analysis script (with --tokens), reports findings ordered by impact with numbers and a recommendation each, changes no ingestion code, and ticks the answered open questions in docs/ingestion/pdf-failure-modes.md.

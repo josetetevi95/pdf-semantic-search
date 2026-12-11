@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: models-validation-tests
+expected_outcome: |
+  The agent tests the public behaviour of Chunk, SearchResult and IndexManifest, including validation errors, with parametrize and fast tests.

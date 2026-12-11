@@ -1,0 +1,62 @@
+[project]
+name = "pdf-semantic-search"
+version = "0.1.0"
+description = "Semantic search over public French PDFs, with local indexing and a FastAPI API."
+readme = "README.md"
+authors = [{ name = "Rodolphe TETEVI" }]
+requires-python = ">=3.12"
+dependencies = [
+    "faiss-cpu>=1.16.1",
+    "fastapi>=0.167.0",
+    "numpy>=2.5.5",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "pypdf>=7.3.1",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.15.0",
+    "uvicorn>=0.56.0",
+]
+
+# torch comes from PyTorch's CPU-only index on every platform: the default Linux
+# wheel on PyPI bundles CUDA libraries that this project never uses.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+module-root = ""
+source-exclude = ["/app/frontend", ".DS_Store"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]
+markers = ["slow: tests that load the real embedding model"]
+
+[tool.ruff]
+src = ["."]
+# Skill test cases hold deliberately broken code to exercise the skills.
+extend-exclude = [".agents/skills/*/evals"]
+
+[tool.ruff.lint]
+# E, F: style and logic errors. I: import sorting. UP: modern syntax. B: common pitfalls.
+# TID252: use absolute imports from app.
+select = ["E", "F", "I", "UP", "B", "TID252"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]

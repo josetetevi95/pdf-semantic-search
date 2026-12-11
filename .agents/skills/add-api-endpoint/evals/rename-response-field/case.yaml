@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rename-response-field
+expected_outcome: |
+  The agent treats this as a breaking contract change: it renames the field in the schema, the frontend types and every usage, updates docs/api.md and says the change breaks existing clients.

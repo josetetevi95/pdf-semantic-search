@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: remove-path-noise
+expected_outcome: |
+  The agent measures how often such lines occur, writes a failing test in tests/ingestion/test_text_cleaning.py first, adds a general cleaning rule (not tied to one file), builds a candidate index in storage/candidate, compares before/after, documents the rule in docs/ingestion/pdf-failure-modes.md, and runs verify-changes.

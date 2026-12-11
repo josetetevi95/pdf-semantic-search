@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: explain-a-miss
+expected_outcome: |
+  The agent runs explain_query.py with the exact document name of the AFF-2026.06.11 decision and page 2, reports the rank, score and verdict, reads the target passage, and does not change code or the index.

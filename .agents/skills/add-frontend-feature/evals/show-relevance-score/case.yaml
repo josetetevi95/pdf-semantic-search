@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: show-relevance-score
+expected_outcome: |
+  The agent shows the score in the result list, with its label in both lang/fr.ts and lang/en.ts, using @/ imports and no hard-coded text, then runs the frontend checks.

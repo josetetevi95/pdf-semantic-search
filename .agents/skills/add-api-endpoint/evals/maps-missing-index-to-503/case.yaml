@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: maps-missing-index-to-503
+expected_outcome: |
+  The agent maps IndexNotFoundError to a 503 response in register_exception_handlers, keeps HTTP out of the core, adds a router test for the 503 and documents the error in docs/api.md.

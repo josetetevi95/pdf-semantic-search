@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: config-env-tests
+expected_outcome: |
+  The agent writes tests in tests/core/test_config.py that set PDF_SEARCH_ variables with monkeypatch and handle the lru_cache of get_settings.

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: invalid-reference-name
+expected_outcome: |
+  The reference file has an inexact document_name (Ordre_du_jour.pdf) and maybe another. The agent validates the names before running, reports the wrong names, fixes only what the index proves (Ordre_du_jour_18-06-2026.pdf) and says so, runs evaluate_index.sh, and reports the score with counts.
+context:
+  scaffold_script: place-files.sh

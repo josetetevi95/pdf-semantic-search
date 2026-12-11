@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-documents-endpoint
+expected_outcome: |
+  The agent states the contract, adds schemas re-exported from api/schemas/__init__.py, a router included in create_app, a router test, the vite proxy entry, frontend types and docs/api.md.

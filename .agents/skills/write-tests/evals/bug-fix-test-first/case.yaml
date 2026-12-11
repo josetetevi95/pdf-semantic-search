@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: bug-fix-test-first
+expected_outcome: |
+  The agent writes a test that reproduces the wrong chunk_id, shows it failing, fixes models.py, and shows the test passing.
+context:
+  scaffold_script: place-files.sh

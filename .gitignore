@@ -1,0 +1,44 @@
+# Rules for the whole repository. Frontend-only rules live in
+# app/frontend/.gitignore, next to the files they cover.
+
+# Python: virtual environment, bytecode, tool caches, coverage
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node: dependencies, wherever a package.json lives
+node_modules/
+
+# Local data: PDFs and the generated index stay on the machine
+data/pdfs/*
+!data/pdfs/.gitkeep
+storage/*
+!storage/.gitkeep
+
+# Environment and secrets: only an example file may be committed
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Operating system and editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.sw?
+
+# AI agents: personal settings and runtime files stay local
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

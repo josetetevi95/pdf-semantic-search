@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: few-passages-document
+expected_outcome: |
+  The agent runs the analysis script, reads the actual text of that document (pages or passages), and explains with numbers (2 pages, about 1,650 characters per page, 256-token budget) whether 4 passages is expected, without changing code.

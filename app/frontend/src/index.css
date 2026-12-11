@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "./assets/css/app-header.css" layer(components);
+@import "./assets/css/search.css" layer(components);
+
+@theme {
+  /* Default family of the whole app: Tailwind applies --font-sans to <html> and every `font-sans` utility. */
+  --font-sans: "TT Fors", "TT Fors Trial", Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --color-workspace: #f4f6fa;
+  --color-ink: #182032;
+  --color-muted: #536076;
+  --color-rule: #dce1ed;
+  --color-accent: #484bc4;
+  --color-accent-hover: #373aa7;
+  --color-accent-soft: #ececfc;
+}
+
+@layer base {
+  :root {
+    color: var(--color-ink);
+    background: var(--color-workspace);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  button:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors motion-reduce:transition-none;
+  }
+
+  .button-primary {
+    @apply min-h-12 bg-accent text-white hover:bg-accent-hover;
+  }
+
+  .button-primary[aria-disabled="true"] {
+    @apply cursor-progress opacity-85;
+  }
+
+  .button-outline {
+    @apply border border-rule bg-white text-accent hover:border-accent hover:bg-accent-soft;
+  }
+
+  .text-button {
+    @apply min-h-11 text-left font-medium text-accent underline underline-offset-3 hover:text-accent-hover;
+  }
+
+  .status-card {
+    @apply mt-6 rounded-xl border border-rule bg-white p-5;
+  }
+
+  .status-card {
+    @apply flex items-start gap-3 text-muted;
+  }
+
+  .status-card h2 {
+    @apply font-semibold text-ink;
+  }
+
+  .status-card p {
+    @apply mt-1;
+  }
+
+  .status-card button {
+    @apply mt-3;
+  }
+
+  .status-error {
+    @apply border-rose-200 bg-rose-50;
+  }
+
+  .status-error > svg {
+    @apply text-rose-700;
+  }
+
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: stale-index
+expected_outcome: |
+  A new PDF (Ordre_du_jour_02-07-2026.pdf) is not in the index, and another PDF only had its modification date changed. The agent runs the script, reports the index as stale because of the new PDF, says the touched PDF is unchanged, gives the manifest facts, and recommends re-running the ingestion without rebuilding storage/ itself.
+context:
+  scaffold_script: place-files.sh
