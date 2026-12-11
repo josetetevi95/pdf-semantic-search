@@ -42,3 +42,7 @@ storage/*
 # AI agents: personal settings and runtime files stay local
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+
+
+#Ignore vscode AI rules
+.github/instructions/codacy.instructions.md

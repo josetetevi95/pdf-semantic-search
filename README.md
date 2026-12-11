@@ -22,7 +22,7 @@ The [architecture guide](docs/architecture.md) describes how the components fit 
 ```mermaid
 flowchart LR
     subgraph ingestion["Ingestion CLI: python -m app.ingestion pdf_dir"]
-        direction LR
+        direction TB
         pdfs["PDF folder"] --> read["Read each page<br/>pypdf"]
         read --> clean["Clean the text<br/>NFKC, hyphens,<br/>headers and footers"]
         clean --> split["Split into passages<br/>≤ 256 tokens, 40 overlap,<br/>never across a page"]
@@ -30,7 +30,7 @@ flowchart LR
     end
     embed --> storage[("storage/<br/>index.faiss<br/>metadata.json<br/>manifest.json")]
     subgraph api["Search API: POST /search"]
-        direction LR
+        direction TB
         query["Query"] --> qembed["Embed the query<br/>same model"]
         qembed --> search["FAISS search<br/>top_k by cosine similarity"]
         search --> results["Passages with document,<br/>page, chunk index, score"]
